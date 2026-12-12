@@ -1,6 +1,6 @@
 # Xiaomi River Open-source Project
 
-LineageOS 24.0 device trees for the Xiaomi **SM4450** (`parrot`) platform.
+LineageOS 24.0 device trees for the Xiaomi **SM4450** (`parrot`) Redmi 12 5G device.
 
 `sky` and `river` are the same device but they have different hardware components — I only have the river 23076RA4BR device with a micro-soldered 8GB ram IC so I am only supporting 23076RA4BR.
 
@@ -9,7 +9,7 @@ LineageOS 24.0 device trees for the Xiaomi **SM4450** (`parrot`) platform.
 | | |
 |---|---|
 | Platform | Qualcomm SM4450 (`parrot`) |
-| Device | Xiaomi `sky` / `river` |
+| Device | 23076RA4BR |
 | ROM | LineageOS 24.0 |
 | Android | 17 |
 | Kernel | **6.12** GKI (`6.12.0-4k`, ACK base) |
