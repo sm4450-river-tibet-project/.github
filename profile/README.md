@@ -11,7 +11,7 @@ LineageOS 24.0 device trees for the Xiaomi **SM4450** (`parrot`) platform.
 | Platform | Qualcomm SM4450 (`parrot`) |
 | Device | Xiaomi `sky` / `river` |
 | ROM | LineageOS 24.0 |
-| Android | 16 — `CP2A.260605.016` |
+| Android | 17 |
 | Kernel | **6.12** GKI (`6.12.0-4k`, ACK base) |
 | Bootloader | unlocked, A/B with dynamic partitions |
 | Status | bring-up — recovery boots, adb + root working |
