@@ -1,4 +1,4 @@
-# Xiaomi River Open-source Project
+# Xiaomi River Open-source Project (codenamed “Tibet”)
 
 LineageOS 24.0 device trees for the Xiaomi **SM4450** (`parrot`) Redmi 12 5G device.
 
