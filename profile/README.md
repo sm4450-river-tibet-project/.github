@@ -66,3 +66,17 @@ success without producing the expected artifact is treated as a failure.
 
 - **[Venkat3620](https://github.com/Venkat3620)** — Created the 6.6 port and inspired this project.
 - **[TopexGuy](https://github.com/TopexGuy)** — Maintains the 6.6 port.
+
+## AI assistance
+
+**Every commit authored by this project's maintainer is produced with AI
+assistance**, and this is disclosed deliberately.
+
+- The human maintainer drives the work: decides what to change, reviews every
+  diff, flashes and tests every image on real hardware, and signs off each
+  commit.
+- An AI agent (Hermes) does the mechanical work: writing patches, squashing
+  history, reading dmesg, and drafting commit messages.
+- Upstream code imported here — the LineageOS trees, the ACK/CLO kernel, the
+  Qualcomm techpack modules — keeps its original authorship and is not
+  AI-authored.
