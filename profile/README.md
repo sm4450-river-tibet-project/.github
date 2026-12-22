@@ -20,10 +20,11 @@ is preferred over addition.
 | [`android_kernel_xiaomi_sm4450`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450) | CLO kernel.lnx.6.12.r70-rel tree (`soc-repo`) + sky authored delta | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-devicetrees`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-devicetrees) | CLO 6.12 devicetree fork — sky DTS, display devicetree, board edits | `lineage-24.0` |
 | [`android_kernel_common_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_common_6.12) | AOSP `android16-6.12-2026-06` (kernel/common) + sky debug hooks | `lineage-24.0` |
-| [`android_kernel_build_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_build_6.12) | AOSP kernel/build `main-kernel-2025` + CLO compat bool flags | `lineage-24.0` |
+| [`android_kernel_build_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_build_6.12) | AOSP kernel/build `main-kernel-2025` + CLO compat flags + sky-shim (msm_kernel_extensions, qcom_build_extensions, device.bazelrc) | `lineage-24.0` |
 | [`android_build_soong`](https://github.com/sm4450-river-tibet-project/android_build_soong) | LineageOS build/soong + local build-env patches | `lineage-24.0` |
 | [`android_device_qcom_sepolicy_vndr_sm8450`](https://github.com/sm4450-river-tibet-project/android_device_qcom_sepolicy_vndr_sm8450) | LineageOS sepolicy_vndr sm8450 + sky seapp_contexts edit | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-modules`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-modules) | out-of-tree vendor modules | `lineage-24.0` |
+| [`android_kernel_xiaomi_sm4450-techpack`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-techpack) | CLO vendor/qcom/opensource techpack modules — display-drivers, graphics-kernel, mm-drivers, touch-drivers | `lineage-24.0` |
 | [`android_vendor_xiaomi_sky`](https://github.com/sm4450-river-tibet-project/android_vendor_xiaomi_sky) | vendor blobs extracted from the stock 206 images (verbatim, plus generator scripts) | `lineage-24.0` |
 
 The repo layout, branch naming and `lineage.dependencies` wiring follow the
