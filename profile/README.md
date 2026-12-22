@@ -24,6 +24,7 @@ is preferred over addition.
 | [`android_build_soong`](https://github.com/sm4450-river-tibet-project/android_build_soong) | LineageOS build/soong + local build-env patches | `lineage-24.0` |
 | [`android_device_qcom_sepolicy_vndr_sm8450`](https://github.com/sm4450-river-tibet-project/android_device_qcom_sepolicy_vndr_sm8450) | LineageOS sepolicy_vndr sm8450 + sky seapp_contexts edit | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-modules`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-modules) | out-of-tree vendor modules | `lineage-24.0` |
+| [`android_vendor_xiaomi_sky`](https://github.com/sm4450-river-tibet-project/android_vendor_xiaomi_sky) | vendor blobs extracted from the stock 206 images (verbatim, plus generator scripts) | `lineage-24.0` |
 
 The repo layout, branch naming and `lineage.dependencies` wiring follow the
 [LineageOS device submission charter](https://wiki.lineageos.org/submitting_device).
