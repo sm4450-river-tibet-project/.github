@@ -14,10 +14,15 @@ is preferred over addition.
 
 | repo | purpose | branch |
 |---|---|---|
+| [`android`](https://github.com/sm4450-river-tibet-project/android) | LineageOS 24.0 manifest + `snippets/sky.xml` (device, kernel, forks) | `lineage-24.0` |
 | [`android_device_xiaomi_sky`](https://github.com/sm4450-river-tibet-project/android_device_xiaomi_sky) | device tree — product makefiles, BoardConfig, fstab | `lineage-24.0` |
 | [`android_device_xiaomi_sm4450-common`](https://github.com/sm4450-river-tibet-project/android_device_xiaomi_sm4450-common) | shared SM4450 board config, kernel wiring, sepolicy, vintf | `lineage-24.0` |
-| [`android_kernel_xiaomi_sm4450`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450) | Linux 6.12 kernel — GKI base + vendor overlay | `lineage-24.0` |
-| [`android_kernel_xiaomi_sm4450-devicetrees`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-devicetrees) | board DTS and DTBOs | `lineage-24.0` |
+| [`android_kernel_xiaomi_sm4450`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450) | CLO kernel.lnx.6.12.r70-rel tree (`soc-repo`) + sky authored delta | `lineage-24.0` |
+| [`android_kernel_xiaomi_sm4450-devicetrees`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-devicetrees) | CLO 6.12 devicetree fork — sky DTS, display devicetree, board edits | `lineage-24.0` |
+| [`android_kernel_common_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_common_6.12) | AOSP `android16-6.12-2026-06` (kernel/common) + sky debug hooks | `lineage-24.0` |
+| [`android_kernel_build_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_build_6.12) | AOSP kernel/build `main-kernel-2025` + CLO compat bool flags | `lineage-24.0` |
+| [`android_build_soong`](https://github.com/sm4450-river-tibet-project/android_build_soong) | LineageOS build/soong + local build-env patches | `lineage-24.0` |
+| [`android_device_qcom_sepolicy_vndr_sm8450`](https://github.com/sm4450-river-tibet-project/android_device_qcom_sepolicy_vndr_sm8450) | LineageOS sepolicy_vndr sm8450 + sky seapp_contexts edit | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-modules`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-modules) | out-of-tree vendor modules | `lineage-24.0` |
 
 The repo layout, branch naming and `lineage.dependencies` wiring follow the
@@ -55,12 +60,30 @@ See `PROVENANCE.md` in the kernel repo for the full ledger.
 
 ## Status
 
-Kernel compiles for SM4450 (`Image` 43.7 MB, `6.12.122-android16-7-maybe-dirty-4k`,
-1027 modules). Device tree structure is validated. **Not booting yet** — blob
-extraction, sepolicy and the VINTF manifest are outstanding.
+Kernel compiles and boots to `kernel_init` — the last kernel function before
+userspace `/init` — measured with stage-colour paints on the bootloader splash
+buffer (blue = head.S entry, green = start_kernel, ..., grey = after
+`async_synchronize_full`). **Not reaching userspace yet.**
 
 Known gaps are tracked honestly rather than papered over; a build that reports
 success without producing the expected artifact is treated as a failure.
+
+## History convention
+
+- **One commit = one file** for everything hand-edited or authored.
+- Verbatim upstream imports (L0) are a single mega commit per repo, labelled
+  `(verbatim, N files)`.
+- Commit subjects carry the provenance label: `(hand-edited)`, `(verbatim ...)`,
+  `(generated, L1)`, `(derived, L2/L3)`.
+
+## Syncing
+
+    repo init -u https://github.com/sm4450-river-tibet-project/android -b lineage-24.0
+    repo sync -c -j8
+
+`snippets/sky.xml` (included from `default.xml`) swaps `kernel/common`,
+`kernel/build`, `build/soong` and `sepolicy_vndr/sm8450` for the forks above and
+pulls the device trees, `soc-repo` and the devicetree.
 
 ## Credits
 
