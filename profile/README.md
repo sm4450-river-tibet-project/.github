@@ -1,4 +1,4 @@
-# SM4450 River Tibet Project
+# SM4450 River Tibet Project (Codenamed: Tibet)
 
 Custom Android 17 (LineageOS 24) bring-up for Qualcomm **SM4450** — Redmi 12 5G,
 marketed codename `sky`, board codename `ravelin`, retail model `23076RA4BR`.
