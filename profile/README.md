@@ -22,6 +22,7 @@ is preferred over addition.
 | [`android_kernel_common_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_common_6.12) | AOSP `android16-6.12-2026-06` (kernel/common) + sky debug hooks | `lineage-24.0` |
 | [`android_kernel_build_6.12`](https://github.com/sm4450-river-tibet-project/android_kernel_build_6.12) | AOSP kernel/build `main-kernel-2025` + CLO compat flags + sky-shim (msm_kernel_extensions, qcom_build_extensions, device.bazelrc) | `lineage-24.0` |
 | [`android_build_soong`](https://github.com/sm4450-river-tibet-project/android_build_soong) | LineageOS build/soong + local build-env patches | `lineage-24.0` |
+| [`android_bootable_recovery`](https://github.com/sm4450-river-tibet-project/android_bootable_recovery) | LineageOS `bootable/recovery` + minui `ro.recovery.ui.scale` patch | `lineage-24.0` |
 | [`android_device_qcom_sepolicy_vndr_sm8450`](https://github.com/sm4450-river-tibet-project/android_device_qcom_sepolicy_vndr_sm8450) | LineageOS sepolicy_vndr sm8450 + sky seapp_contexts edit | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-modules`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-modules) | out-of-tree vendor modules | `lineage-24.0` |
 | [`android_kernel_xiaomi_sm4450-techpack`](https://github.com/sm4450-river-tibet-project/android_kernel_xiaomi_sm4450-techpack) | CLO vendor/qcom/opensource techpack modules — display-drivers, graphics-kernel, mm-drivers, touch-drivers | `lineage-24.0` |
@@ -62,10 +63,9 @@ See `PROVENANCE.md` in the kernel repo for the full ledger.
 
 ## Status
 
-Kernel compiles and boots to `kernel_init` — the last kernel function before
-userspace `/init` — measured with stage-colour paints on the bootloader splash
-buffer (blue = head.S entry, green = start_kernel, ..., grey = after
-`async_synchronize_full`). **Not reaching userspace yet.**
+Kernel compiles and boots to userspace. **Recovery is fully working** (display
+with 2x UI scale, USB adb, UFS, 8 GB RAM). Normal LineageOS boot is the next
+milestone; the device-tree and fstab parity work is in place.
 
 Known gaps are tracked honestly rather than papered over; a build that reports
 success without producing the expected artifact is treated as a failure.
@@ -84,8 +84,8 @@ success without producing the expected artifact is treated as a failure.
     repo sync -c -j8
 
 `snippets/sky.xml` (included from `default.xml`) swaps `kernel/common`,
-`kernel/build`, `build/soong` and `sepolicy_vndr/sm8450` for the forks above and
-pulls the device trees, `soc-repo` and the devicetree.
+`kernel/build`, `build/soong`, `sepolicy_vndr/sm8450` and `bootable/recovery`
+for the forks above and pulls the device trees, `soc-repo` and the devicetree.
 
 ## Credits
 
